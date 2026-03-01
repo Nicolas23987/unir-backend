@@ -19,16 +19,16 @@ export class DepartamentController {
 
   @Get(':id')
   findOne(@Param('id') id: string) {
-    return this.departamentService.findOne(+id);
+    return this.departamentService.findOne(id);
   }
 
   @Patch(':id')
   update(@Param('id') id: string, @Body() updateDepartamentDto: UpdateDepartamentDto) {
-    return this.departamentService.update(+id, updateDepartamentDto);
+    return this.departamentService.update(id, updateDepartamentDto);
   }
 
   @Delete(':id')
   remove(@Param('id') id: string) {
-    return this.departamentService.remove(+id);
+    return this.departamentService.remove(id);
   }
 }

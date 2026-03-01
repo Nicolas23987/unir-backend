@@ -1,7 +1,8 @@
-import { Entity, PrimaryGeneratedColumn, Column } from 'typeorm';
+import { Review } from 'src/reviews/entities/review.entity';
+import { Entity, PrimaryGeneratedColumn, Column, OneToMany } from 'typeorm';
 
 @Entity('cliente')
-export class Cliente {
+export class Client {
   @PrimaryGeneratedColumn('uuid')
   id: string;
 
@@ -25,4 +26,9 @@ export class Cliente {
 
   @Column({ type: 'date', nullable: true })
   fechaNacimiento: string | null;
+
+  @OneToMany(() => Review, review => review.client)
+  reviews: Review[];
+
+
 }
